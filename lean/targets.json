@@ -24,6 +24,30 @@
           "value": "若得到证明，就能排除六维复空间中任意互无偏三基族的单向量扩张，并由此排除第四组互无偏基。"
         }
       },
+      "review": {
+        "boundary_cases": "The Gram condition covers both coincident and distinct vector labels. The cross-basis condition excludes only coincident basis labels and still includes equal vector labels in different bases. The witness constraints cover the first through the last vector of each basis.",
+        "correspondence": {
+          "conclusion": "For every admissible triple there is no unit vector whose squared inner product modulus with every one of the eighteen basis vectors equals one sixth.",
+          "correspondence": "The finite coordinate array lists six vectors per basis. Its two antecedents are the identity Gram condition and exact cross-basis unbiasedness. Its negated existential encodes normalization and all required overlaps for the candidate vector.",
+          "definitions": "The standard Hermitian product conjugates its first argument. An orthonormal basis has identity Gram matrix, and mutual unbiasedness between bases means every squared inner product modulus is one sixth.",
+          "hypotheses": "The input consists of any three orthonormal bases of complex dimension six. Every pair of distinct bases is mutually unbiased for every pair of their basis vectors.",
+          "reviewer": "site-review-a6KH6yaHHdPZHfpzjR-v87LfmhhwQstFIdcsJJhQRpQ",
+          "scope": "Problem Ten dot Three is separately numbered on page seventy-eight. It asks about all triples and one extra vector. A fourth basis would furnish such a vector by taking any of its members.",
+          "source_statement": "McNulty and Weigert ask in Problem Ten dot Three of the fixed review whether any triple of mutually unbiased bases in complex dimension six admits an unbiased vector, and request a proof of universal exclusion."
+        },
+        "dependencies": "The target uses Mathlib finite sums, complex conjugation, and complex squared modulus. The source correspondence uses the dimension and Parseval facts for orthonormal bases. It requires no particular classification or upstream proof declaration.",
+        "domains": "There are three basis labels, six vector labels per basis, and six complex coordinates per vector. Inner products are complex and squared moduli are real. Changing from one-based to zero-based finite labels preserves all quantifiers.",
+        "evidence": {
+          "audit_sha256": "7221fe3f7042830cf7f2a848e03ee0fa0f30d2de38543b6b14b4dde01dd05826",
+          "owner_pull_request": 1,
+          "proposal_sha256": "17ae5666ad3b7538126ed86a26022d97a61b52f2cdcc290f55bb8af387e44e69"
+        },
+        "nonvacuity": "The paper exhibits actual six-dimensional unbiased triples, including the triples in Theorem Seven dot Six. Six orthonormal vectors in six dimensions span the space, and Parseval makes the requested normalization follow from the six unbiased overlaps with any one basis.",
+        "preparer": "site-publication-db37ea627f463d203895ccc59054779bc674a1d4",
+        "reviewer": "site-review-a6KH6yaHHdPZHfpzjR-v87LfmhhwQstFIdcsJJhQRpQ",
+        "source_sha256": "03bd606bc277160b0343c98579e0d4655dbd9d33f91efb6ca5cfebe0fe30a9c1",
+        "target_digest": "3bb11788b530d296978e6f6198b67929fa9d005e6fbe7207ebfdbdcef0fe61f0"
+      },
       "source": {
         "authors": [
           "Daniel McNulty",
@@ -35,7 +59,7 @@
         "revision": "db37ea627f463d203895ccc59054779bc674a1d4",
         "sha256": "03bd606bc277160b0343c98579e0d4655dbd9d33f91efb6ca5cfebe0fe30a9c1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3bb11788b530d296978e6f6198b67929fa9d005e6fbe7207ebfdbdcef0fe61f0"
     }
   }

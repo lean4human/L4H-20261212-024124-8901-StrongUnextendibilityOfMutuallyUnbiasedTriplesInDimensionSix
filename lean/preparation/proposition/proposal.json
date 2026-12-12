@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every triple of pairwise mutually unbiased orthonormal bases $B_1,B_2,B_3$ of $\\mathbb{C}^6$",
+      "id": "orthonormal-triples",
+      "lean_fragment": "∀ bases : Fin 3 → Fin 6 → Fin 6 → ℂ,\n    (∀ (b : Fin 3) (i j : Fin 6),\n      overlap (bases b i) (bases b j) = (if i = j then (1 : ℂ) else 0)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the standard Hermitian inner product $\\langle x,y\\rangle=\\sum_{r=1}^{6}\\overline{x_r}y_r$.",
+      "id": "hermitian-inner-product",
+      "lean_fragment": "let overlap : (Fin 6 → ℂ) → (Fin 6 → ℂ) → ℂ :=\n    fun x y =>\n      Finset.univ.sum (fun coordinate : Fin 6 =>\n        star (x coordinate) * y coordinate)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Pairwise mutual unbiasedness means that $|\\langle u,w\\rangle|^2=\\frac{1}{6}$ for all distinct $b,c\\in\\{1,2,3\\}$ and all $u\\in B_b$ and $w\\in B_c$.",
+      "id": "cross-basis-unbiasedness",
+      "lean_fragment": "(∀ (b c : Fin 3), b ≠ c → ∀ i j : Fin 6,\n      Complex.normSq (overlap (bases b i) (bases c j)) = (1 : ℝ) / 6) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is no unit vector $v\\in\\mathbb{C}^6$",
+      "id": "no-unit-witness",
+      "lean_fragment": "¬ ∃ v : Fin 6 → ℂ,\n      overlap v v = (1 : ℂ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$|\\langle u,v\\rangle|^2=\\frac{1}{6}$ for every $b\\in\\{1,2,3\\}$ and every $u\\in B_b$.",
+      "id": "witness-overlaps",
+      "lean_fragment": "∀ (b : Fin 3) (i : Fin 6),\n        Complex.normSq (overlap (bases b i) v) = (1 : ℝ) / 6",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-db37ea627f463d203895ccc59054779bc674a1d4",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement describes an arbitrary triple by its Gram and transition probabilities and states the exclusion of a common unbiased unit vector. It specifies exactly what a proof or a counterexample must establish.",
+      "credit": "Daniel McNulty and Stefan Weigert pose the general question in the fixed second version of their review. The review credits Markus Grassl for the standard and discrete Fourier basis case. It cites McNulty and Weigert’s earlier result for triples of mutually unbiased product bases. Gerhard Zauner proposed the related four-basis conjecture.",
+      "motivation": "An exact answer would determine whether any mutually unbiased triple in complex dimension six admits even one additional unbiased unit vector. Universal exclusion would also rule out a fourth mutually unbiased basis.",
+      "statement": "Show that for every triple of pairwise mutually unbiased orthonormal bases $B_1,B_2,B_3$ of $\\mathbb{C}^6$, there is no unit vector $v\\in\\mathbb{C}^6$ such that $|\\langle u,v\\rangle|^2=\\frac{1}{6}$ for every $b\\in\\{1,2,3\\}$ and every $u\\in B_b$.",
+      "title": "Strong unextendibility of mutually unbiased basis triples in dimension six"
+    },
+    "zh": {
+      "contribution": "形式化用基内内积和跨基跃迁概率描述任意三基族，并明确排除同时与三组基互无偏的单位向量。由此固定了证明须满足的条件和反例须提供的数据。",
+      "credit": "Daniel McNulty 与 Stefan Weigert 在所引综述第二版中提出一般问题。综述将标准基与离散傅里叶基的特例归功于 Markus Grassl，并引用 McNulty 与 Weigert 早先关于互无偏乘积三基族的结果。Gerhard Zauner 提出相关的四基猜想。",
+      "motivation": "这一问题询问六维复空间中是否有互无偏三基族可以增添一个与三组基都互无偏的单位向量。如果所有三基族都排除该向量，便可进一步排除第四组互无偏基。",
+      "statement": "证明对于 $\\mathbb{C}^6$ 中任意三组两两互无偏的标准正交基 $B_1,B_2,B_3$，不存在单位向量 $v\\in\\mathbb{C}^6$，使得对每个 $b\\in\\{1,2,3\\}$ 和每个 $u\\in B_b$ 都有 $|\\langle u,v\\rangle|^2=\\frac{1}{6}$。",
+      "title": "六维复空间中互无偏三基族的强不可扩张性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-024124-8901-StrongUnextendibilityOfMutuallyUnbiasedTriplesInDimensionSix",
+  "review_scope": {
+    "boundary_cases": "The Gram condition covers both coincident and distinct vector labels. The cross-basis condition excludes only coincident basis labels and still includes equal vector labels in different bases. The witness constraints cover the first through the last vector of each basis.",
+    "correspondence": {
+      "conclusion": "For every admissible triple there is no unit vector whose squared inner product modulus with every one of the eighteen basis vectors equals one sixth.",
+      "correspondence": "The finite coordinate array lists six vectors per basis. Its two antecedents are the identity Gram condition and exact cross-basis unbiasedness. Its negated existential encodes normalization and all required overlaps for the candidate vector.",
+      "definitions": "The standard Hermitian product conjugates its first argument. An orthonormal basis has identity Gram matrix, and mutual unbiasedness between bases means every squared inner product modulus is one sixth.",
+      "hypotheses": "The input consists of any three orthonormal bases of complex dimension six. Every pair of distinct bases is mutually unbiased for every pair of their basis vectors.",
+      "reviewer": "site-review-a6KH6yaHHdPZHfpzjR-v87LfmhhwQstFIdcsJJhQRpQ",
+      "scope": "Problem Ten dot Three is separately numbered on page seventy-eight. It asks about all triples and one extra vector. A fourth basis would furnish such a vector by taking any of its members.",
+      "source_statement": "McNulty and Weigert ask in Problem Ten dot Three of the fixed review whether any triple of mutually unbiased bases in complex dimension six admits an unbiased vector, and request a proof of universal exclusion."
+    },
+    "dependencies": "The target uses Mathlib finite sums, complex conjugation, and complex squared modulus. The source correspondence uses the dimension and Parseval facts for orthonormal bases. It requires no particular classification or upstream proof declaration.",
+    "domains": "There are three basis labels, six vector labels per basis, and six complex coordinates per vector. Inner products are complex and squared moduli are real. Changing from one-based to zero-based finite labels preserves all quantifiers.",
+    "nonvacuity": "The paper exhibits actual six-dimensional unbiased triples, including the triples in Theorem Seven dot Six. Six orthonormal vectors in six dimensions span the space, and Parseval makes the requested normalization follow from the six unbiased overlaps with any one basis.",
+    "preparer": "site-publication-db37ea627f463d203895ccc59054779bc674a1d4",
+    "reviewer": "site-review-a6KH6yaHHdPZHfpzjR-v87LfmhhwQstFIdcsJJhQRpQ",
+    "source_sha256": "03bd606bc277160b0343c98579e0d4655dbd9d33f91efb6ca5cfebe0fe30a9c1",
+    "target_digest": "3bb11788b530d296978e6f6198b67929fa9d005e6fbe7207ebfdbdcef0fe61f0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel McNulty",
+      "Stefan Weigert"
+    ],
+    "locator": "Subsection Ten dot Two, Problem Ten dot Three on page seventy-eight of the arXiv version two review.",
+    "path": "README.md",
+    "prior_credit": "McNulty and Weigert pose the question for all triples. The review credits Markus Grassl for the case of triples containing the standard and discrete Fourier bases in Theorem Seven dot Six. Subsection Seven dot Four reports McNulty and Weigert’s earlier result for triples of mutually unbiased product bases.",
+    "revision": "db37ea627f463d203895ccc59054779bc674a1d4",
+    "sha256": "03bd606bc277160b0343c98579e0d4655dbd9d33f91efb6ca5cfebe0fe30a9c1"
+  },
+  "source_digest": "03bd606bc277160b0343c98579e0d4655dbd9d33f91efb6ca5cfebe0fe30a9c1",
+  "sources": {
+    "README.md": {
+      "sha256": "03bd606bc277160b0343c98579e0d4655dbd9d33f91efb6ca5cfebe0fe30a9c1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let overlap : (Fin 6 → ℂ) → (Fin 6 → ℂ) → ℂ :=\n    fun x y =>\n      Finset.univ.sum (fun coordinate : Fin 6 =>\n        star (x coordinate) * y coordinate)\n  ∀ bases : Fin 3 → Fin 6 → Fin 6 → ℂ,\n    (∀ (b : Fin 3) (i j : Fin 6),\n      overlap (bases b i) (bases b j) = (if i = j then (1 : ℂ) else 0)) →\n    (∀ (b c : Fin 3), b ≠ c → ∀ i j : Fin 6,\n      Complex.normSq (overlap (bases b i) (bases c j)) = (1 : ℝ) / 6) →\n    ¬ ∃ v : Fin 6 → ℂ,\n      overlap v v = (1 : ℂ) ∧\n      ∀ (b : Fin 3) (i : Fin 6),\n        Complex.normSq (overlap (bases b i) v) = (1 : ℝ) / 6\n",
+    "state": "preparing",
+    "target_digest": "3bb11788b530d296978e6f6198b67929fa9d005e6fbe7207ebfdbdcef0fe61f0"
+  },
+  "target_id": "proposition"
+}
