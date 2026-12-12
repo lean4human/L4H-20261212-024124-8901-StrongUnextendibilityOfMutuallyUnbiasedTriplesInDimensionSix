@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Each diagonal pair and every off-diagonal pair is checked. All six vector slots and all three basis slots are present.",
+      "clause": "orthonormal-triples",
+      "conclusion": "Every input triple satisfying both antecedents is subject to the proposed exclusion of a common unbiased unit vector.",
+      "definitions": "Identity Gram matrix means norm one on the diagonal and orthogonality off it. Six orthonormal vectors span a six-dimensional complex coordinate space.",
+      "dependencies": "The correspondence uses finite arrays over the complex numbers and the full-rank property of a square identity Gram matrix.",
+      "hypotheses": "Each of the three input bases is subject to the same orthonormality requirement. The subsequent cross-basis antecedent gives the pairwise unbiasedness.",
+      "nonvacuity": "The triples of Theorem Seven dot Six demonstrate that valid inputs exist. Fixed coordinate labels do not constrain the choice of bases.",
+      "quantifiers": "The outer universal ranges over all arrays of three bases, with an inner Gram check for every basis and every ordered pair of its six vectors.",
+      "scope_and_credit": "Problem Ten dot Three and Definition One dot One of McNulty and Weigert describe orthonormal bases in this fixed complex dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All six coordinates contribute once, including zero coordinates. The finite index relabeling preserves the whole sum.",
+      "clause": "hermitian-inner-product",
+      "conclusion": "This product computes the basis Gram matrices, the witness self-product, and the overlaps whose squared moduli occur in the claim.",
+      "definitions": "Finite summation of the conjugate of the first argument times the second is the displayed Hermitian inner product in the stated convention.",
+      "dependencies": "Mathlib provides complex conjugation through star and exact finite summation through Finset.",
+      "hypotheses": "The only inputs to the inner product are vectors with six complex coordinates. The definition adds no condition to admissible triples.",
+      "nonvacuity": "The product on its diagonal is the sum of the six squared coordinate moduli. Its value on a standard coordinate vector is one.",
+      "quantifiers": "The same function is used for arbitrary pairs of complex coordinate vectors throughout the hypotheses and the witness test.",
+      "scope_and_credit": "The manuscript writes the coordinate form of the Hilbert space inner product used in Definition One dot One and its transition probability formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the basis labels agree, the Gram condition applies. Equal vector labels from two different bases still require the transition equality.",
+      "clause": "cross-basis-unbiasedness",
+      "conclusion": "A triple with this condition and orthonormality enters the single-vector exclusion, regardless of its construction.",
+      "definitions": "Complex norm squared is the real squared modulus of the Hermitian product, so the equality compares transition probabilities to one sixth.",
+      "dependencies": "Mathlib complex squared modulus and real arithmetic implement the transition probability and the exact real fraction.",
+      "hypotheses": "This antecedent applies to the three bases after the Gram condition. Its sole index restriction is that the basis labels differ.",
+      "nonvacuity": "The standard and Fourier triples in the cited review supply examples of cross-basis probabilities exactly equal to one sixth.",
+      "quantifiers": "Every pair of different basis labels and every pair of vector labels across those bases is tested. Both ordered orientations satisfy the same condition.",
+      "scope_and_credit": "This is the dimension-six instance of Definition One dot One and Equation One dot Two in the review, applied pairwise to three bases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector fails normalization. A candidate that fails even one of the overlap equalities also fails the conjunction.",
+      "clause": "no-unit-witness",
+      "conclusion": "The target excludes a single common unbiased unit vector. A counterexample supplies an admissible triple and one vector passing each test.",
+      "definitions": "The vector has norm one exactly when its Hermitian self-product equals one. The conjunction also demands its cross-overlap tests.",
+      "dependencies": "The coordinate Hermitian product represents squared vector length on the diagonal. The existential and its negation use ordinary Lean propositions.",
+      "hypotheses": "The two basis antecedents remain outside the negation. Unit normalization and common unbiasedness are both inside the witness condition.",
+      "nonvacuity": "Unit vectors exist in the coordinate space. Parseval with any one of the given bases recovers unit normalization from all six corresponding overlap equalities.",
+      "quantifiers": "For each admissible triple the existential quantifier ranges over one arbitrary six-coordinate complex vector, with the whole existence claim negated.",
+      "scope_and_credit": "The exclusion is the strong unextendibility of Definition Six dot Four and the exact direction requested by Problem Ten dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every basis and vector slot is included. The last vector and the last basis have the same tests as the first ones.",
+      "clause": "witness-overlaps",
+      "conclusion": "The conjunction of these eighteen exact equalities with normalization is the existence proposition that the target denies.",
+      "definitions": "With a fixed unit vector, unbiasedness to a basis means that each of its six squared overlaps equals the reciprocal dimension.",
+      "dependencies": "The same overlap and real squared modulus functions used for cross-basis unbiasedness are applied to the common candidate.",
+      "hypotheses": "The Gram and cross-basis antecedents fix the setting. This clause adds simultaneous unbiasedness to the witness normalization.",
+      "nonvacuity": "The six equalities for one orthonormal basis sum to one, so normalization is consistent with the required transition probabilities.",
+      "quantifiers": "The inner universals test the fixed candidate against each of the six vectors in each of the three bases.",
+      "scope_and_credit": "The three-basis single-vector requirement follows Problem Ten dot Three. The standard and Fourier case and the product case cover specific triple families.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "17ae5666ad3b7538126ed86a26022d97a61b52f2cdcc290f55bb8af387e44e69",
+  "repository": "lean4human/L4H-20261212-024124-8901-StrongUnextendibilityOfMutuallyUnbiasedTriplesInDimensionSix",
+  "reviewer_operation": "site-review-a6KH6yaHHdPZHfpzjR-v87LfmhhwQstFIdcsJJhQRpQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem Ten dot Three, Definition One dot One, Equation One dot Two, and Definition Six dot Four fix the full proposition. The frozen manuscript expands the same claim. The target covers the complete fixed complex dimension, arbitrary triples, both Gram and cross-basis requirements, a unit candidate, every candidate overlap, and the requested universal exclusion. The examples in Theorem Seven dot Six ensure that the antecedents have actual instances.",
+  "source_digest": "03bd606bc277160b0343c98579e0d4655dbd9d33f91efb6ca5cfebe0fe30a9c1",
+  "target_id": "proposition"
+}
