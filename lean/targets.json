@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-024124-8901-StrongUnextendibilityOfMutuallyUnbiasedTriplesInDimensionSix",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that for every triple of pairwise mutually unbiased orthonormal bases $B_1,B_2,B_3$ of $\\mathbb{C}^6$, there is no unit vector $v\\in\\mathbb{C}^6$ such that $|\\langle u,v\\rangle|^2=\\frac{1}{6}$ for every $b\\in\\{1,2,3\\}$ and every $u\\in B_b$.",
+          "title": "Strong unextendibility of mutually unbiased basis triples in dimension six",
+          "value": "A proof would show that an arbitrary triple in complex dimension six cannot be enlarged even by a single unit vector unbiased to all three bases. This would also rule out a fourth mutually unbiased basis."
+        },
+        "zh": {
+          "statement": "证明对于 $\\mathbb{C}^6$ 中任意三组两两互无偏的标准正交基 $B_1,B_2,B_3$，不存在单位向量 $v\\in\\mathbb{C}^6$，使得对每个 $b\\in\\{1,2,3\\}$ 和每个 $u\\in B_b$ 都有 $|\\langle u,v\\rangle|^2=\\frac{1}{6}$。",
+          "title": "六维复空间中互无偏三基族的强不可扩张性",
+          "value": "若得到证明，就能排除六维复空间中任意互无偏三基族的单向量扩张，并由此排除第四组互无偏基。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel McNulty",
+          "Stefan Weigert"
+        ],
+        "locator": "Subsection Ten dot Two, Problem Ten dot Three on page seventy-eight of the arXiv version two review.",
+        "path": "README.md",
+        "prior_credit": "McNulty and Weigert pose the question for all triples. The review credits Markus Grassl for the case of triples containing the standard and discrete Fourier bases in Theorem Seven dot Six. Subsection Seven dot Four reports McNulty and Weigert’s earlier result for triples of mutually unbiased product bases.",
+        "revision": "db37ea627f463d203895ccc59054779bc674a1d4",
+        "sha256": "03bd606bc277160b0343c98579e0d4655dbd9d33f91efb6ca5cfebe0fe30a9c1"
+      },
+      "state": "preparing",
+      "target_digest": "3bb11788b530d296978e6f6198b67929fa9d005e6fbe7207ebfdbdcef0fe61f0"
+    }
+  }
 }
